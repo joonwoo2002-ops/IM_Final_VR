@@ -43,10 +43,23 @@ namespace ElijahPrinting
         MaterialPropertyBlock block;
         readonly Dictionary<TypePiece, float> lastDabTime = new Dictionary<TypePiece, float>();
 
+        HomePose home;
+
         void Awake()
         {
             grab = GetComponent<XRGrabInteractable>();
             block = new MaterialPropertyBlock();
+            home = new HomePose(transform);
+            UpdateLook();
+        }
+
+        // For Retry: empties the ball and puts it back where it started
+        public void ResetBall()
+        {
+            if (home == null) return; // never shown yet, so it never moved
+            load = 0f;
+            lastDabTime.Clear();
+            home.Restore();
             UpdateLook();
         }
 

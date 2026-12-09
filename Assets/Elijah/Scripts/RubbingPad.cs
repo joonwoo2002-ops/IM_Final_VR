@@ -19,9 +19,18 @@ namespace ElijahPrinting
         XRGrabInteractable grab;
         HapticImpulsePlayer haptics;
 
+        HomePose home;
+
         void Awake()
         {
             grab = GetComponent<XRGrabInteractable>();
+            home = new HomePose(transform);
+        }
+
+        // For Retry: puts the pad back where it started
+        public void ReturnHome()
+        {
+            if (home != null) home.Restore();
         }
 
         void OnEnable()

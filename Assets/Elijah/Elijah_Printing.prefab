@@ -431,6 +431,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElijahPrinting.RubbingPad
   tip: {fileID: 3421866377005748014}
+--- !u!1 &1921722985250519068
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4515856788307670974}
+  - component: {fileID: 8539354364439943973}
+  m_Layer: 0
+  m_Name: ResultPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4515856788307670974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921722985250519068}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.3, z: 0.95}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8888342525967936428}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8539354364439943973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921722985250519068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eef17d556689488d8f65a0965d1f17bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElijahPrinting.ResultPanel
+  inking: {fileID: 4925460674625207403}
+  pressing: {fileID: 3173270503400623540}
+  level: {fileID: 11400000, guid: 3cddbfb67017feb429239cffdfa43caf, type: 2}
+  hanjaFont: {fileID: 11400000, guid: a7ea599755bd06d489da1828e1464908, type: 2}
+  textFont: {fileID: 0}
+  faintBelow: 0.25
+  width: 0.63
+  onRetry:
+    m_PersistentCalls:
+      m_Calls: []
+  onNextLevel:
+    m_PersistentCalls:
+      m_Calls: []
+  onHangPrint:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2124315153762029850
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +532,7 @@ Transform:
   - {fileID: 257524740785790938}
   - {fileID: 132004622247439520}
   - {fileID: 6645398168654842918}
+  - {fileID: 4515856788307670974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2903830628359380326

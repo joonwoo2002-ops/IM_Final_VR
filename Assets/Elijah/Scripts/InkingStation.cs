@@ -48,15 +48,17 @@ namespace ElijahPrinting
             Unsubscribe();
         }
 
+        // Starts inking. If inking is already on (a piece was swapped and the frame filled again),
+        // it only re-reads which pieces are in the frame; ink already on a piece stays on it.
         public void Begin()
         {
-            if (IsActive) return;
             if (frame == null)
             {
                 Debug.LogWarning(name + ": InkingStation has no frame");
                 return;
             }
 
+            bool wasActive = IsActive;
             Unsubscribe();
             pieces.Clear();
             foreach (var socket in frame.sockets)
@@ -68,6 +70,12 @@ namespace ElijahPrinting
                 var inkable = InkableType.For(piece);
                 if (inkable != null) inkable.InkChanged += OnInkChanged;
                 pieces.Add(inkable);
+            }
+
+            if (wasActive)
+            {
+                Check();
+                return;
             }
 
             IsActive = true;
@@ -96,6 +104,16 @@ namespace ElijahPrinting
             Unsubscribe();
             pieces.Clear();
             AllInked = false;
+
+            // Empty the ink ball and put it back where it started
+            if (showWhileInking != null)
+            {
+                foreach (var go in showWhileInking)
+                {
+                    var ball = go != null ? go.GetComponent<InkBall>() : null;
+                    if (ball != null) ball.ResetBall();
+                }
+            }
         }
 
         public bool AcceptsInk(TypePiece piece)
@@ -119,13 +137,18 @@ namespace ElijahPrinting
 
         void Check()
         {
-            if (!IsActive || AllInked || pieces.Count == 0) return;
+            if (!IsActive || pieces.Count == 0) return;
 
             foreach (var p in pieces)
             {
-                if (p == null || p.Ink < minInkPerPiece) return;
+                if (p == null || p.Ink < minInkPerPiece)
+                {
+                    AllInked = false; // e.g. a fresh, dry piece was swapped in
+                    return;
+                }
             }
 
+            if (AllInked) return;
             AllInked = true;
             Debug.Log(name + ": all type inked");
             onAllInked.Invoke();

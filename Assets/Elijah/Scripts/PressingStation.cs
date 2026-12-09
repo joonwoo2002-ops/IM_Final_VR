@@ -49,6 +49,7 @@ namespace ElijahPrinting
         Vector3 lastTip;
         bool hadTip;
         float buzzDistance;
+        float radius;
 
         void Awake()
         {
@@ -99,7 +100,7 @@ namespace ElijahPrinting
             }
 
             if (paper != null) paper.Prepare(local, chars);
-            if (slotRadius <= 0f) slotRadius = AutoRadius();
+            radius = slotRadius > 0f ? slotRadius : AutoRadius();
 
             inking.End();
             IsActive = true;
@@ -158,7 +159,7 @@ namespace ElijahPrinting
                 Vector3 offset = tip - slots[i].position;
                 float height = Vector3.Dot(offset, up);
                 if (height < -0.01f || height > contactHeight) continue;
-                if (Vector3.ProjectOnPlane(offset, up).magnitude > slotRadius) continue;
+                if (Vector3.ProjectOnPlane(offset, up).magnitude > radius) continue;
 
                 pressure[i] = Mathf.Clamp01(pressure[i] + step / rubDistanceForFull);
                 rubbing = true;
@@ -208,8 +209,13 @@ namespace ElijahPrinting
             IsRevealed = false;
             pressure = new float[0];
             slots = new Transform[0];
-            if (paper != null) paper.Clear();
-            SetVisible(false);
+            SetVisible(false); // hide first, so a held paper or pad is let go
+            if (paper != null)
+            {
+                paper.Clear();
+                paper.ReturnHome();
+            }
+            if (pad != null) pad.ReturnHome();
         }
 
         float AutoRadius()

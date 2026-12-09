@@ -29,6 +29,18 @@ namespace ElijahPrinting
         public Vector3 glyphRotation = new Vector3(90f, 0f, 0f);
 
         readonly List<TextMeshPro> glyphs = new List<TextMeshPro>();
+        HomePose home;
+
+        void Awake()
+        {
+            home = new HomePose(transform);
+        }
+
+        // For Retry: puts the paper back where it started
+        public void ReturnHome()
+        {
+            if (home != null) home.Restore();
+        }
 
         // Builds one hidden character per slot. Positions are in this object's local space.
         public void Prepare(Vector3[] localSlotPositions, string[] characters)
