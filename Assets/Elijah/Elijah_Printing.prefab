@@ -1108,7 +1108,7 @@ MonoBehaviour:
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
-  station: {fileID: 0}
+  station: {fileID: 3173270503400623540}
 --- !u!1 &6302124917215834017
 GameObject:
   m_ObjectHideFlags: 0
