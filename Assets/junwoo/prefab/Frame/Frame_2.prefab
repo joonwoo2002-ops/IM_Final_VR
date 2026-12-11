@@ -117,13 +117,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7715838013451178682}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.037, y: 0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1334462826680582764}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &7214850380734364949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,6 +173,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u5FC3"
+  snapDistance: 0.06
 --- !u!135 &8144564095269540843
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -240,13 +241,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8264706685696001372}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.037, y: 0.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1334462826680582764}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &8924938799254513876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -296,6 +297,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u4F5B"
+  snapDistance: 0.06
 --- !u!135 &8713003741422202466
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -452,19 +454,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.459
+      value: 0.5008
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.689
+      value: 0.7073
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9439179
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.33018044
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalRotation.y
@@ -476,7 +478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -38.559
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -513,6 +515,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1482284323105954000}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4306800826675305826}
   m_SourcePrefab: {fileID: 100100000, guid: 42f7c1683dea3f444b75e6711fd7b44f, type: 3}
 --- !u!4 &1334462826680582764 stripped
 Transform:
@@ -542,4 +547,36 @@ MonoBehaviour:
   highlights: []
   onCompleted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: PlayTimer, Assembly-CSharp
+        m_MethodName: Finish
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4306800826675305826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859747443352197334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc6c2db9305f2634da9e1925e8d562cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameCompleteEffect
+  completeClip: {fileID: 8300000, guid: 589af8007a8a6fb4a8ec33ab0385920e, type: 3}
+  volume: 1
+  soundDelay: 0.35
+  halo: {fileID: 0}
+  haloColor: {r: 1, g: 0.8, b: 0.4, a: 1}
+  maxAlpha: 0.9
+  duration: 1.4
+  pulses: 2

@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17587758124681513}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.111, y: 0.02, z: 0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &7623869920340792868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,6 +83,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u76F4"
+  snapDistance: 0.06
 --- !u!135 &3116379959263351478
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -116,7 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c73eedd3c90de4ab0332b5fb0e7f48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotGlow
-  glowRenderer: {fileID: 4864126099595657757}
+  glowRenderer: {fileID: 6541029831863929247}
   glowColor: {r: 1, g: 0.78, b: 0.4, a: 1}
   maxAlpha: 0.8
   fadeSpeed: 4
@@ -600,13 +601,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4425667584987192477}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.111, y: 0.02, z: -0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &3104457661995577721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +657,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u898B"
+  snapDistance: 0.06
 --- !u!135 &8218560517204640620
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -813,13 +815,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5153265023084230651}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.037, y: 0.02, z: 0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &9197572463877045557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -869,6 +871,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u6307"
+  snapDistance: 0.06
 --- !u!135 &329131497495661389
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -902,7 +905,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c73eedd3c90de4ab0332b5fb0e7f48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotGlow
-  glowRenderer: {fileID: 4980136904849220619}
+  glowRenderer: {fileID: 7465942696960852669}
   glowColor: {r: 1, g: 0.78, b: 0.4, a: 1}
   maxAlpha: 0.8
   fadeSpeed: 4
@@ -1116,13 +1119,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6590957287963933918}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.037, y: 0.02, z: -0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &5706055969446264866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1172,6 +1175,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u6210"
+  snapDistance: 0.06
 --- !u!135 &603895126044923237
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1239,13 +1243,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7356640869972359366}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.037, y: 0.02, z: -0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &680193179941732750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1295,6 +1299,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u6027"
+  snapDistance: 0.06
 --- !u!135 &1265476700425153717
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1362,13 +1367,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7586890322083019359}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.111, y: 0.02, z: -0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &1797801759664889622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1418,6 +1423,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u4F5B"
+  snapDistance: 0.06
 --- !u!135 &6077096307572739925
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1485,13 +1491,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7938961114022271144}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.03701407, y: 0.02, z: 0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &4581955184365534925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1541,6 +1547,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u4EBA"
+  snapDistance: 0.06
 --- !u!135 &2027594856430567088
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1574,7 +1581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c73eedd3c90de4ab0332b5fb0e7f48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotGlow
-  glowRenderer: {fileID: 8004352136245842839}
+  glowRenderer: {fileID: 5025752397677932262}
   glowColor: {r: 1, g: 0.78, b: 0.4, a: 1}
   maxAlpha: 0.8
   fadeSpeed: 4
@@ -1608,13 +1615,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8886451267969544004}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.111, y: 0.02, z: 0.037}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1063971838333133519}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &1451755878756137905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1664,6 +1671,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   expectedCharacter: "\u5FC3"
+  snapDistance: 0.06
 --- !u!135 &134509422045338549
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1697,7 +1705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c73eedd3c90de4ab0332b5fb0e7f48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotGlow
-  glowRenderer: {fileID: 3344503790820509542}
+  glowRenderer: {fileID: 6598795541805492323}
   glowColor: {r: 1, g: 0.78, b: 0.4, a: 1}
   maxAlpha: 0.8
   fadeSpeed: 4
@@ -1730,19 +1738,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.43899998
+      value: 0.466
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.809
+      value: 0.838
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.96722436
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.25392357
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalRotation.y
@@ -1754,7 +1762,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -29.42
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -1831,6 +1839,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6564081710576809114}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3693032223390788058}
   m_SourcePrefab: {fileID: 100100000, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
 --- !u!1 &398617028890327157 stripped
 GameObject:
@@ -1862,6 +1873,26 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3693032223390788058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398617028890327157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc6c2db9305f2634da9e1925e8d562cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameCompleteEffect
+  completeClip: {fileID: 8300000, guid: 589af8007a8a6fb4a8ec33ab0385920e, type: 3}
+  volume: 1
+  soundDelay: 0.2
+  halo: {fileID: 0}
+  haloColor: {r: 1, g: 0.8, b: 0.4, a: 1}
+  maxAlpha: 0.9
+  duration: 1.4
+  pulses: 2
 --- !u!4 &1063971838333133519 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f6c5e594333bdf848b1245fdca987808, type: 3}
