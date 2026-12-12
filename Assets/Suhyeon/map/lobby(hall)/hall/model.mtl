@@ -1,0 +1,88 @@
+# exported by https://3dviewer.net
+newmtl MI_KoreanPaper_3
+Kd 1 1 1
+d 1
+map_Kd Binary_0.png
+newmtl MI_KoreanFloor_3
+Kd 1 1 1
+d 1
+map_Kd Binary_2.png
+newmtl MI_KoreanWood_3.001
+Kd 1 1 1
+d 1
+map_Kd Binary_4.png
+newmtl MI_KoreanStone_1.002
+Kd 1 1 1
+d 1
+map_Kd Binary_6.png
+newmtl MI_KoreanWood_5.001
+Kd 1 1 1
+d 1
+map_Kd Binary_8.png
+newmtl MI_KoreanWood_2.003
+Kd 1 1 1
+d 1
+map_Kd Binary_10.png
+newmtl MI_Metal
+Kd 0.3568627450980392 0.35294117647058826 0.3568627450980392
+d 1
+newmtl MI_KoreanPaper_1.004
+Kd 1 1 1
+d 1
+map_Kd Binary_12.png
+newmtl MI_W_Pink_7
+Kd 1 1 1
+d 1
+map_Kd Binary_14.png
+newmtl MI_KoreanFloor_2
+Kd 1 1 1
+d 1
+map_Kd Binary_16.png
+newmtl MI_KoreanWood_4.004
+Kd 1 1 1
+d 1
+map_Kd Binary_18.png
+newmtl MI_R_Green1
+Kd 1 1 1
+d 1
+map_Kd Binary_20.png
+newmtl MI_R_Dancheong_2
+Kd 1 1 1
+d 1
+map_Kd Binary_22.png
+newmtl MI_R_Roof1
+Kd 1 1 1
+d 1
+map_Kd Binary_24.png
+newmtl MI_R_Woods1
+Kd 1 1 1
+d 1
+map_Kd Binary_26.png
+newmtl MI_R_BrickConcrete1
+Kd 1 1 1
+d 1
+map_Kd Binary_28.png
+newmtl MI_R_Buyeon_2
+Kd 1 1 1
+d 1
+map_Kd Binary_30.png
+newmtl MI_R_Decors_2
+Kd 1 1 1
+d 1
+map_Kd Binary_32.png
+newmtl MI_R_Sign_NGY
+Kd 1 1 1
+d 1
+map_Kd Binary_34.png
+newmtl MI_W_Pink_6
+Kd 1 1 1
+d 1
+map_Kd Binary_35.png
+newmtl MI_W_Pink_8
+Kd 1 1 1
+d 1
+map_Kd Binary_37.png
+newmtl MI_W_Pink_5
+Kd 1 1 1
+d 1
+map_Kd Binary_39.png

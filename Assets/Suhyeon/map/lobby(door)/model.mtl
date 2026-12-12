@@ -1,0 +1,48 @@
+# exported by https://3dviewer.net
+newmtl MI_Metal.013
+Kd 0.3568627450980392 0.35294117647058826 0.3568627450980392
+d 1
+newmtl MI_KoreanWood_3.011
+Kd 1 1 1
+d 1
+map_Kd Binary_0.png
+newmtl MI_R_Roof.016
+Kd 1 1 1
+d 1
+map_Kd Binary_2.png
+newmtl MI_R_BrickConcrete.016
+Kd 1 1 1
+d 1
+map_Kd Binary_4.png
+newmtl MI_R_Green.015
+Kd 1 1 1
+d 1
+map_Kd Binary_6.png
+newmtl MI_R_Buyeon_1.016
+Kd 1 1 1
+d 1
+map_Kd Binary_8.png
+newmtl MI_R_Woods_1.016
+Kd 1 1 1
+d 1
+map_Kd Binary_10.png
+newmtl MI_R_Dancheong_1.005
+Kd 1 1 1
+d 1
+map_Kd Binary_12.png
+newmtl MI_KoreanStone_1.016
+Kd 1 1 1
+d 1
+map_Kd Binary_14.png
+newmtl MI_KoreanWood_2.016
+Kd 1 1 1
+d 1
+map_Kd Binary_16.png
+newmtl MI_KoreanFloor_1.002
+Kd 1 1 1
+d 1
+map_Kd Binary_18.png
+newmtl MI_W_Pink_3.007
+Kd 1 1 1
+d 1
+map_Kd Binary_20.png
