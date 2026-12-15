@@ -35,6 +35,12 @@ namespace ElijahPrinting
         [Tooltip("Flip the layout left-right, because type is set mirrored. Turn off if the print comes out backwards")]
         public bool mirrorLayout = true;
 
+        [Tooltip("Shift the whole print so it sits in the middle of the paper, wherever the frame is")]
+        public bool centerOnPaper = true;
+
+        [Tooltip("Extra shift of the whole print on the paper (x = right, z = away from you), in meters")]
+        public Vector2 printOffset = Vector2.zero;
+
         [Tooltip("Rotation of each printed character. (90, 0, 0) lies flat and faces up")]
         public Vector3 glyphRotation = new Vector3(90f, 0f, 0f);
 
@@ -58,10 +64,26 @@ namespace ElijahPrinting
         {
             Clear();
             float cell = slotSpacing > 0f ? Mathf.Min(glyphSize, slotSpacing * 0.85f) : glyphSize;
+
+            // Middle of the layout, so it can be moved to the middle of the paper
+            Vector3 middle = Vector3.zero;
+            if (centerOnPaper && localSlotPositions.Length > 0)
+            {
+                Vector3 min = localSlotPositions[0], max = localSlotPositions[0];
+                foreach (var s in localSlotPositions)
+                {
+                    min = Vector3.Min(min, s);
+                    max = Vector3.Max(max, s);
+                }
+                middle = (min + max) * 0.5f;
+            }
+
             for (int i = 0; i < localSlotPositions.Length; i++)
             {
-                Vector3 p = localSlotPositions[i];
+                Vector3 p = localSlotPositions[i] - middle;
                 if (mirrorLayout) p.x = -p.x;
+                p.x += printOffset.x;
+                p.z += printOffset.y;
                 p.y = surfaceHeight;
 
                 var go = new GameObject("Print_" + i);
@@ -72,7 +94,9 @@ namespace ElijahPrinting
                 var tmp = go.AddComponent<TextMeshPro>();
                 if (font != null) tmp.font = font;
                 tmp.text = i < characters.Length ? characters[i] : "";
-                tmp.alignment = TextAlignmentOptions.Center;
+                // Center by the character's visible shape, not its font box, so it sits in the middle of its cell
+                tmp.horizontalAlignment = HorizontalAlignmentOptions.Geometry;
+                tmp.verticalAlignment = VerticalAlignmentOptions.Geometry;
                 tmp.rectTransform.sizeDelta = new Vector2(cell, cell);
                 tmp.enableAutoSizing = true;
                 tmp.fontSizeMin = 0.01f;
