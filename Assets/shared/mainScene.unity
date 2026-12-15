@@ -422,9 +422,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 239316622025209137, guid: 338555ee178400e4d90a4ad537327431, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 395445548555977291, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_Name
       value: Suhyeon_Gallery
+      objectReference: {fileID: 0}
+    - target: {fileID: 581722231685431233, guid: 338555ee178400e4d90a4ad537327431, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1320693532572396110, guid: 338555ee178400e4d90a4ad537327431, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545648585504188119, guid: 338555ee178400e4d90a4ad537327431, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.7
       objectReference: {fileID: 0}
     - target: {fileID: 8377316084722702608, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_LocalPosition.x
@@ -465,6 +481,10 @@ PrefabInstance:
     - target: {fileID: 8377316084722702608, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8742332496414892816, guid: 338555ee178400e4d90a4ad537327431, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.57
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

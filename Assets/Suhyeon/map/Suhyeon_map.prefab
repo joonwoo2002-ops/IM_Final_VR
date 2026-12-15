@@ -1228,7 +1228,7 @@ Transform:
   m_GameObject: {fileID: 7998133739011490588}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 33.457054, y: -0.6, z: -3.8000002}
+  m_LocalPosition: {x: 33.457054, y: 0, z: -3.8000002}
   m_LocalScale: {x: 9.980848, y: 1, z: 5.5039463}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1249,7 +1249,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7998133739011490588}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1464,7 +1464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01f0bd9e4181441d2b1e7478e8b73524, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00000017881393
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01f0bd9e4181441d2b1e7478e8b73524, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1526,7 +1526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 97dcbdc237b2e43e8b439bf5e239626d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.79999864
+      value: -0.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 97dcbdc237b2e43e8b439bf5e239626d, type: 3}
       propertyPath: m_LocalPosition.z
