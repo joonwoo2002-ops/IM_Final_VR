@@ -589,9 +589,9 @@ MonoBehaviour:
   faintBelow: 0.25
   useSharedStopwatch: 1
   width: 0.63
-  resultClip: {fileID: 0}
+  resultClip: {fileID: 8300000, guid: 589af8007a8a6fb4a8ec33ab0385920e, type: 3}
   perfectClip: {fileID: 0}
-  buttonClip: {fileID: 0}
+  buttonClip: {fileID: 8300000, guid: 8505caa740931a546a52e54505ac459e, type: 3}
   volume: 0.8
   onRetry:
     m_PersistentCalls:
@@ -1700,7 +1700,7 @@ MonoBehaviour:
   flashColor: {r: 0.85, g: 0.55, b: 0.1, a: 1}
   flashTime: 0.6
   hideAfter: 0
-  stepClip: {fileID: 0}
+  stepClip: {fileID: 8300000, guid: 589af8007a8a6fb4a8ec33ab0385920e, type: 3}
   volume: 0.8
 --- !u!1 &3543017987376878516
 GameObject:
@@ -2711,9 +2711,9 @@ MonoBehaviour:
   contactHeight: 0.06
   slotRadius: 0
   revealTime: 1.5
-  paperPlaceClip: {fileID: 0}
+  paperPlaceClip: {fileID: 8300000, guid: 8505caa740931a546a52e54505ac459e, type: 3}
   rubLoopClip: {fileID: 0}
-  pressingDoneClip: {fileID: 0}
+  pressingDoneClip: {fileID: 8300000, guid: 8505caa740931a546a52e54505ac459e, type: 3}
   revealClip: {fileID: 0}
   volume: 0.8
   rubVolume: 0.5
