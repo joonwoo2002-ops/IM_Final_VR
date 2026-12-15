@@ -35,6 +35,15 @@ namespace ElijahPrinting
         [Tooltip("Panel width in meters")]
         public float width = 0.63f;
 
+        [Header("Sound (all optional)")]
+        [Tooltip("When the panel appears")]
+        public AudioClip resultClip;
+        [Tooltip("When the panel appears with 3 stars. Empty = use Result Clip")]
+        public AudioClip perfectClip;
+        [Tooltip("When a button is pressed")]
+        public AudioClip buttonClip;
+        [Range(0f, 1f)] public float volume = 0.8f;
+
         [Header("Events")]
         public UnityEvent onRetry;
         public UnityEvent onNextLevel;
@@ -121,13 +130,20 @@ namespace ElijahPrinting
             LastResult = PrintScorer.Score(expected, actual, strength, faintBelow, Time.time - startTime, par, HintsUsed);
             Fill(LastResult);
             root.SetActive(true);
+            Play(LastResult.stars == 3 && perfectClip != null ? perfectClip : resultClip);
             Debug.Log(name + ": result " + LastResult.stars + " stars, accuracy " + Mathf.RoundToInt(LastResult.accuracy * 100f) + "%");
         }
 
         public void Hide() => root.SetActive(false);
 
+        void Play(AudioClip clip)
+        {
+            if (clip != null) AudioSource.PlayClipAtPoint(clip, transform.position, volume);
+        }
+
         void Retry()
         {
+            Play(buttonClip);
             Hide();
             pressing.ResetStation();
             inking.ResetStation();
@@ -138,12 +154,14 @@ namespace ElijahPrinting
 
         void NextLevel()
         {
+            Play(buttonClip);
             Hide();
             onNextLevel.Invoke();
         }
 
         void HangPrint()
         {
+            Play(buttonClip);
             hangButton.interactable = false;
             onHangPrint.Invoke();
         }

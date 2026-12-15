@@ -34,6 +34,18 @@ namespace ElijahPrinting
         [Header("Reveal")]
         public float revealTime = 1.5f;
 
+        [Header("Sound (all optional)")]
+        [Tooltip("When the paper snaps onto the frame")]
+        public AudioClip paperPlaceClip;
+        [Tooltip("Loops while the pad rubs over a character")]
+        public AudioClip rubLoopClip;
+        [Tooltip("When every character is pressed enough")]
+        public AudioClip pressingDoneClip;
+        [Tooltip("When the paper is lifted and the print appears")]
+        public AudioClip revealClip;
+        [Range(0f, 1f)] public float volume = 0.8f;
+        [Range(0f, 1f)] public float rubVolume = 0.5f;
+
         [Header("Events")]
         public UnityEvent onPressingStarted;
         public UnityEvent onPressingDone;
@@ -50,6 +62,8 @@ namespace ElijahPrinting
         bool hadTip;
         float buzzDistance;
         float radius;
+        AudioSource rubSource;
+        float lastRubTime = -1f;
 
         void Awake()
         {
@@ -106,6 +120,7 @@ namespace ElijahPrinting
             IsActive = true;
             hadTip = false;
             Debug.Log(name + ": pressing started");
+            PlayAt(paperPlaceClip, paperSocket.transform.position);
             onPressingStarted.Invoke();
         }
 
@@ -116,6 +131,7 @@ namespace ElijahPrinting
             IsRevealed = true;
             IsActive = false;
             if (pad != null) pad.gameObject.SetActive(false);
+            if (paper != null) PlayAt(revealClip, paper.transform.position);
 
             var strengths = new float[slots.Length];
             for (int i = 0; i < slots.Length; i++) strengths[i] = GetPrintStrength(i);
@@ -136,6 +152,7 @@ namespace ElijahPrinting
 
         void Update()
         {
+            UpdateRubSound();
             if (!IsActive || IsDone || pad == null || paperSocket == null) return;
             if (!pad.IsHeld || !paperSocket.hasSelection)
             {
@@ -167,6 +184,7 @@ namespace ElijahPrinting
 
             if (rubbing)
             {
+                lastRubTime = Time.time;
                 buzzDistance += step;
                 if (buzzDistance > 0.02f)
                 {
@@ -185,8 +203,40 @@ namespace ElijahPrinting
             }
             IsDone = true;
             pad.Buzz(0.5f, 0.15f);
+            lastRubTime = -1f; // stop the rubbing sound now
+            PlayAt(pressingDoneClip, paperSocket.transform.position);
             Debug.Log(name + ": pressing done, lift the paper");
             onPressingDone.Invoke();
+        }
+
+        void PlayAt(AudioClip clip, Vector3 position)
+        {
+            if (clip != null) AudioSource.PlayClipAtPoint(clip, position, volume);
+        }
+
+        // Plays the rubbing loop while the pad is moving over a character, stops shortly after
+        void UpdateRubSound()
+        {
+            if (rubLoopClip == null || pad == null) return;
+
+            bool rubbingNow = lastRubTime >= 0f && Time.time - lastRubTime < 0.15f;
+            if (rubbingNow)
+            {
+                if (rubSource == null)
+                {
+                    rubSource = pad.gameObject.AddComponent<AudioSource>();
+                    rubSource.clip = rubLoopClip;
+                    rubSource.loop = true;
+                    rubSource.playOnAwake = false;
+                    rubSource.spatialBlend = 1f; // comes from the pad
+                }
+                rubSource.volume = rubVolume;
+                if (!rubSource.isPlaying) rubSource.Play();
+            }
+            else if (rubSource != null && rubSource.isPlaying)
+            {
+                rubSource.Stop();
+            }
         }
 
         // Pressure on this slot (0 to 1)
