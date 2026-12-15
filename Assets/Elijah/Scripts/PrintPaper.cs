@@ -88,22 +88,27 @@ namespace ElijahPrinting
 
                 var go = new GameObject("Print_" + i);
                 go.transform.SetParent(transform, false);
+                var tmp = go.AddComponent<TextMeshPro>();
                 go.transform.localPosition = p;
                 go.transform.localRotation = Quaternion.Euler(glyphRotation);
 
-                var tmp = go.AddComponent<TextMeshPro>();
                 if (font != null) tmp.font = font;
                 tmp.text = i < characters.Length ? characters[i] : "";
-                // Center by the character's visible shape, not its font box, so it sits in the middle of its cell
-                tmp.horizontalAlignment = HorizontalAlignmentOptions.Geometry;
-                tmp.verticalAlignment = VerticalAlignmentOptions.Geometry;
+                tmp.alignment = TextAlignmentOptions.Center;
                 tmp.rectTransform.sizeDelta = new Vector2(cell, cell);
                 tmp.enableAutoSizing = true;
                 tmp.fontSizeMin = 0.01f;
                 tmp.fontSizeMax = 100f;
                 tmp.color = Transparent();
+
+                // Move the character so its drawn shape (not its font box) is centered on its spot
+                tmp.ForceMeshUpdate();
+                Bounds b = tmp.textBounds;
+                if (b.size.x > 0f && b.size.y > 0f)
+                    go.transform.localPosition -= go.transform.localRotation * new Vector3(b.center.x, b.center.y, 0f);
                 glyphs.Add(tmp);
             }
+            Debug.Log(name + ": print laid out, " + glyphs.Count + " characters centered on the paper");
         }
 
         // Fades the characters in. strengths: 0 = no print, 1 = full black, one per slot.

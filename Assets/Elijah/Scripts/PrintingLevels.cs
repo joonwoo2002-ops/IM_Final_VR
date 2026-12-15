@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -15,6 +16,10 @@ namespace ElijahPrinting
         public ComposingFrame frame;
         [Tooltip("Name, meaning, knowledge card and par time for the result panel")]
         public LevelInfo info;
+
+        // This level's type pieces, found before any are picked up. A piece sitting in a slot
+        // is taken out of its parent by the XR toolkit, so hiding the root alone misses it.
+        [NonSerialized] public TypePiece[] pieces;
     }
 
     // Runs the list of levels: shows one level's frame and type at a time, points the
@@ -56,6 +61,15 @@ namespace ElijahPrinting
             if (result != null) result.onNextLevel.RemoveListener(Next);
         }
 
+        void Awake()
+        {
+            if (levels == null) return;
+            foreach (var level in levels)
+            {
+                level.pieces = level.root != null ? level.root.GetComponentsInChildren<TypePiece>(true) : new TypePiece[0];
+            }
+        }
+
         void Start()
         {
             if (levels == null || levels.Length == 0)
@@ -76,10 +90,28 @@ namespace ElijahPrinting
             if (pressing != null) pressing.ResetStation();
             if (result != null) result.Hide();
 
+            // Hide the other levels' type first. Switching a piece off lets go of it, so it
+            // goes back into its level's parent before that parent is hidden.
+            for (int i = 0; i < levels.Length; i++)
+            {
+                if (i == index || levels[i].pieces == null) continue;
+                foreach (var piece in levels[i].pieces)
+                {
+                    if (piece != null) piece.gameObject.SetActive(false);
+                }
+            }
+
             // Show only this level's frame and type
             for (int i = 0; i < levels.Length; i++)
             {
                 if (levels[i].root != null) levels[i].root.SetActive(i == index);
+            }
+            if (level.pieces != null)
+            {
+                foreach (var piece in level.pieces)
+                {
+                    if (piece != null) piece.gameObject.SetActive(true);
+                }
             }
 
             if (inking != null) inking.SetFrame(level.frame);

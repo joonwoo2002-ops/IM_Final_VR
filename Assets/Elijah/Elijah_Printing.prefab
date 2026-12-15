@@ -281,7 +281,7 @@ Transform:
   m_GameObject: {fileID: 1869224029735187757}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.35, y: 0.84, z: 0.5}
+  m_LocalPosition: {x: 0.8, y: 0.84, z: 0.5}
   m_LocalScale: {x: 0.05, y: 0.02, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1068,7 +1068,7 @@ Transform:
   m_GameObject: {fileID: 3127879200415745605}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.15, y: 0.85, z: 0.5}
+  m_LocalPosition: {x: 0.62, y: 0.85, z: 0.36}
   m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1596,6 +1596,8 @@ MonoBehaviour:
   glyphSize: 0.05
   surfaceHeight: 0.0025
   mirrorLayout: 1
+  centerOnPaper: 1
+  printOffset: {x: 0, y: 0}
   glyphRotation: {x: 90, y: 0, z: 0}
 --- !u!1 &3391352985089841343
 GameObject:
@@ -1728,8 +1730,8 @@ Transform:
   m_GameObject: {fileID: 3543017987376878516}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0.5}
-  m_LocalScale: {x: 1.2, y: 0.8, z: 0.6}
+  m_LocalPosition: {x: 0.15, y: 0.4, z: 0.5}
+  m_LocalScale: {x: 1.5, y: 0.8, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8888342525967936428}
@@ -2123,6 +2125,8 @@ MonoBehaviour:
   glyphSize: 0.05
   surfaceHeight: 0.0025
   mirrorLayout: 1
+  centerOnPaper: 1
+  printOffset: {x: 0, y: 0}
   glyphRotation: {x: 90, y: 0, z: 0}
 --- !u!1 &7063218319961898268
 GameObject:
@@ -2558,7 +2562,7 @@ Transform:
   m_GameObject: {fileID: 8196444230150340559}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.45, y: 0.84, z: 0.5}
+  m_LocalPosition: {x: 0.62, y: 0.84, z: 0.62}
   m_LocalScale: {x: 0.15, y: 0.03, z: 0.15}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3023,6 +3027,8 @@ MonoBehaviour:
   glyphSize: 0.05
   surfaceHeight: 0.0025
   mirrorLayout: 1
+  centerOnPaper: 1
+  printOffset: {x: 0, y: 0}
   glyphRotation: {x: 90, y: 0, z: 0}
 --- !u!1001 &1371579960553260784
 PrefabInstance:
