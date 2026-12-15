@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace ElijahPrinting
 {
@@ -15,6 +16,9 @@ namespace ElijahPrinting
         [Header("Links")]
         public InkingStation inking;
         public PaperSocket paperSocket;
+        [Tooltip("The sheets of paper: one Small, one Medium, one Large. Only the size that fits the current frame snaps in")]
+        public PrintPaper[] papers;
+        [Tooltip("(Older setup) A single sheet. Used together with Papers")]
         public PrintPaper paper;
         public RubbingPad pad;
 
@@ -50,11 +54,29 @@ namespace ElijahPrinting
         public UnityEvent onPressingStarted;
         public UnityEvent onPressingDone;
         public UnityEvent onRevealed;
+        [Tooltip("A sheet of the wrong size was dropped on the frame. See RequiredSize and LastWrongPaper")]
+        public UnityEvent onWrongPaper;
 
         public bool IsActive { get; private set; }
         public bool IsDone { get; private set; }
         public bool IsRevealed { get; private set; }
         public bool CanAcceptPaper => inking != null && inking.AllInked && !IsRevealed;
+
+        // The paper size the current frame needs: 2 slots = Small, 4 = Medium, more = Large
+        public PaperSize RequiredSize
+        {
+            get
+            {
+                int n = inking != null && inking.frame != null ? inking.frame.sockets.Length : 2;
+                return n <= 2 ? PaperSize.Small : n <= 4 ? PaperSize.Medium : PaperSize.Large;
+            }
+        }
+
+        public bool Fits(PrintPaper p) => p != null && p.size == RequiredSize;
+
+        // The sheet on the frame now (or the one being revealed)
+        public PrintPaper ActivePaper { get; private set; }
+        public PrintPaper LastWrongPaper { get; private set; }
 
         Transform[] slots = new Transform[0];
         float[] pressure = new float[0];
@@ -78,6 +100,11 @@ namespace ElijahPrinting
                 paperSocket.selectEntered.AddListener(OnPaperPlaced);
                 paperSocket.selectExited.AddListener(OnPaperLifted);
             }
+            foreach (var p in AllPapers())
+            {
+                var grab = p.GetComponent<XRGrabInteractable>();
+                if (grab != null) grab.selectExited.AddListener(OnPaperReleased);
+            }
         }
 
         void OnDisable()
@@ -88,6 +115,36 @@ namespace ElijahPrinting
                 paperSocket.selectEntered.RemoveListener(OnPaperPlaced);
                 paperSocket.selectExited.RemoveListener(OnPaperLifted);
             }
+            foreach (var p in AllPapers())
+            {
+                var grab = p.GetComponent<XRGrabInteractable>();
+                if (grab != null) grab.selectExited.RemoveListener(OnPaperReleased);
+            }
+        }
+
+        // Every sheet from Papers plus the single Paper slot, without repeats
+        System.Collections.Generic.List<PrintPaper> AllPapers()
+        {
+            var list = new System.Collections.Generic.List<PrintPaper>();
+            if (papers != null)
+                foreach (var p in papers)
+                    if (p != null && !list.Contains(p)) list.Add(p);
+            if (paper != null && !list.Contains(paper)) list.Add(paper);
+            return list;
+        }
+
+        // A sheet was let go of. If it was the wrong size and over the frame, say so
+        void OnPaperReleased(SelectExitEventArgs args)
+        {
+            if (args.interactorObject is PaperSocket || paperSocket == null || !CanAcceptPaper) return;
+            var p = args.interactableObject.transform.GetComponent<PrintPaper>();
+            if (p == null || Fits(p)) return;
+            if (args.interactableObject is IXRHoverInteractable hover && paperSocket.IsHovering(hover))
+            {
+                LastWrongPaper = p;
+                Debug.Log(name + ": wrong paper size " + p.size + ", this frame needs " + RequiredSize);
+                onWrongPaper.Invoke();
+            }
         }
 
         void OnAllInked() => SetVisible(true);
@@ -95,6 +152,7 @@ namespace ElijahPrinting
         void OnPaperPlaced(SelectEnterEventArgs args)
         {
             if (IsActive || IsRevealed || inking == null || inking.frame == null) return;
+            ActivePaper = args.interactableObject.transform.GetComponent<PrintPaper>();
 
             var sockets = inking.frame.sockets;
             Transform attach = paperSocket.attachTransform != null ? paperSocket.attachTransform : paperSocket.transform;
@@ -113,8 +171,9 @@ namespace ElijahPrinting
                 chars[i] = inked != null && inked.Piece != null ? inked.Piece.character.Trim() : "";
             }
 
-            if (paper != null) paper.Prepare(local, chars);
-            radius = slotRadius > 0f ? slotRadius : AutoRadius();
+            float spacing = SlotSpacing();
+            radius = slotRadius > 0f ? slotRadius : spacing * 0.5f;
+            if (ActivePaper != null) ActivePaper.Prepare(local, chars, spacing);
 
             inking.End();
             IsActive = true;
@@ -127,18 +186,20 @@ namespace ElijahPrinting
         void OnPaperLifted(SelectExitEventArgs args)
         {
             if (!IsDone || IsRevealed) return;
+            var lifted = args.interactableObject.transform.GetComponent<PrintPaper>();
+            if (lifted != null && lifted != ActivePaper) return;
 
             IsRevealed = true;
             IsActive = false;
             if (pad != null) pad.gameObject.SetActive(false);
-            if (paper != null) PlayAt(revealClip, paper.transform.position);
+            if (ActivePaper != null) PlayAt(revealClip, ActivePaper.transform.position);
 
             var strengths = new float[slots.Length];
             for (int i = 0; i < slots.Length; i++) strengths[i] = GetPrintStrength(i);
 
-            if (paper != null)
+            if (ActivePaper != null)
             {
-                StartCoroutine(paper.Reveal(strengths, revealTime, () =>
+                StartCoroutine(ActivePaper.Reveal(strengths, revealTime, () =>
                 {
                     Debug.Log(name + ": print revealed");
                     onRevealed.Invoke();
@@ -260,22 +321,24 @@ namespace ElijahPrinting
             pressure = new float[0];
             slots = new Transform[0];
             SetVisible(false); // hide first, so a held paper or pad is let go
-            if (paper != null)
+            foreach (var p in AllPapers())
             {
-                paper.Clear();
-                paper.ReturnHome();
+                p.Clear();
+                p.ReturnHome();
             }
+            ActivePaper = null;
             if (pad != null) pad.ReturnHome();
         }
 
-        float AutoRadius()
+        // Distance between the two closest slots
+        float SlotSpacing()
         {
             float min = float.MaxValue;
             for (int i = 0; i < slots.Length; i++)
                 for (int j = i + 1; j < slots.Length; j++)
                     if (slots[i] != null && slots[j] != null)
                         min = Mathf.Min(min, Vector3.Distance(slots[i].position, slots[j].position));
-            return min < float.MaxValue ? min * 0.5f : 0.04f;
+            return min < float.MaxValue ? min : 0.08f;
         }
 
         void SetVisible(bool visible)

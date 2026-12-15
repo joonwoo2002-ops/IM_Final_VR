@@ -48,6 +48,17 @@ namespace ElijahPrinting
             Unsubscribe();
         }
 
+        // Switches to another frame (for a new level). Clears ink and waits for that frame to be filled.
+        public void SetFrame(ComposingFrame newFrame)
+        {
+            if (frame != null) frame.onCompleted.RemoveListener(Begin);
+            ResetStation();
+            frame = newFrame;
+            if (frame == null) return;
+            if (isActiveAndEnabled && startWhenFrameCompleted) frame.onCompleted.AddListener(Begin);
+            if (startWhenFrameCompleted && frame.IsCompleted) Begin();
+        }
+
         // Starts inking. If inking is already on (a piece was swapped and the frame filled again),
         // it only re-reads which pieces are in the frame; ink already on a piece stays on it.
         public void Begin()

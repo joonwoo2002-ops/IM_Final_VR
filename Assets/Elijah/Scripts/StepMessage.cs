@@ -21,6 +21,8 @@ namespace ElijahPrinting
         public string pressingDone = "Pressing done!  Lift the paper to see your print";
         public string revealed = "Your print is ready!";
         public string retry = "Try again!  Ink the type";
+        [Tooltip("{0} = the size that fits: small, medium or large")]
+        public string wrongPaper = "Wrong paper size!  This frame needs the {0} paper";
 
         [Header("Look")]
         [Tooltip("(Optional) Empty = TextMesh Pro's default font")]
@@ -68,6 +70,7 @@ namespace ElijahPrinting
                 pressing.onPressingStarted.AddListener(OnPressingStarted);
                 pressing.onPressingDone.AddListener(OnPressingDone);
                 pressing.onRevealed.AddListener(OnRevealed);
+                pressing.onWrongPaper.AddListener(OnWrongPaper);
             }
             if (result != null) result.onRetry.AddListener(OnRetry);
         }
@@ -84,6 +87,7 @@ namespace ElijahPrinting
                 pressing.onPressingStarted.RemoveListener(OnPressingStarted);
                 pressing.onPressingDone.RemoveListener(OnPressingDone);
                 pressing.onRevealed.RemoveListener(OnRevealed);
+                pressing.onWrongPaper.RemoveListener(OnWrongPaper);
             }
             if (result != null) result.onRetry.RemoveListener(OnRetry);
         }
@@ -94,6 +98,7 @@ namespace ElijahPrinting
         void OnPressingDone() => Show(pressingDone);
         void OnRevealed() => Show(revealed);
         void OnRetry() => Show(retry, false);
+        void OnWrongPaper() => Show(string.Format(wrongPaper, pressing.RequiredSize.ToString().ToLower()), false);
 
         // Shows a message. Other scripts can call this too
         public void Show(string message, bool finishedStep = true)

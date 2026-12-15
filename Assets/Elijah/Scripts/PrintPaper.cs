@@ -10,13 +10,23 @@ namespace ElijahPrinting
     // The sheet of paper. Put it on an unscaled parent object, with the visible sheet as a child.
     // While it sits on the frame, PressingStation tells it where each slot is; when it is lifted,
     // the printed characters fade in on top, darker where there was more ink and pressure.
+    public enum PaperSize
+    {
+        Small,  // 2-slot frame
+        Medium, // 4-slot frame
+        Large   // 8-slot frame
+    }
+
     [RequireComponent(typeof(XRGrabInteractable))]
     public class PrintPaper : MonoBehaviour
     {
+        [Tooltip("Which frame this sheet fits: Small = 2 slots, Medium = 4, Large = 8")]
+        public PaperSize size = PaperSize.Small;
+
         [Tooltip("Font for the printed characters. Use NotoSerifKR-Bold SDF in Assets/shared/font")]
         public TMP_FontAsset font;
 
-        [Tooltip("Width and height of one printed character, in meters")]
+        [Tooltip("Width and height of one printed character, in meters. Shrinks by itself if the slots are closer together")]
         public float glyphSize = 0.05f;
 
         [Tooltip("Height of the paper's top surface above this object's pivot, in meters")]
@@ -43,9 +53,11 @@ namespace ElijahPrinting
         }
 
         // Builds one hidden character per slot. Positions are in this object's local space.
-        public void Prepare(Vector3[] localSlotPositions, string[] characters)
+        // slotSpacing: distance between neighbouring slots, so characters never overlap (0 = ignore)
+        public void Prepare(Vector3[] localSlotPositions, string[] characters, float slotSpacing = 0f)
         {
             Clear();
+            float cell = slotSpacing > 0f ? Mathf.Min(glyphSize, slotSpacing * 0.85f) : glyphSize;
             for (int i = 0; i < localSlotPositions.Length; i++)
             {
                 Vector3 p = localSlotPositions[i];
@@ -61,7 +73,7 @@ namespace ElijahPrinting
                 if (font != null) tmp.font = font;
                 tmp.text = i < characters.Length ? characters[i] : "";
                 tmp.alignment = TextAlignmentOptions.Center;
-                tmp.rectTransform.sizeDelta = new Vector2(glyphSize, glyphSize);
+                tmp.rectTransform.sizeDelta = new Vector2(cell, cell);
                 tmp.enableAutoSizing = true;
                 tmp.fontSizeMin = 0.01f;
                 tmp.fontSizeMax = 100f;
