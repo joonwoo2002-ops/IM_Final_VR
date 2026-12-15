@@ -30,6 +30,8 @@ namespace ElijahPrinting
         [Header("Scoring")]
         [Tooltip("A correct character printed lighter than this (ink x pressure) is marked 'needs more ink or pressure'")]
         [Range(0f, 1f)] public float faintBelow = 0.25f;
+        [Tooltip("Time the level with the shared stopwatch (PlayTimer in Junwoo_Typesetting), which starts when a type piece is first picked up. Off, or no stopwatch in the scene = time from when the level starts")]
+        public bool useSharedStopwatch = true;
 
         [Header("Size")]
         [Tooltip("Panel width in meters")]
@@ -75,6 +77,7 @@ namespace ElijahPrinting
         readonly Image[] stars = new Image[3];
         Button hangButton;
         float startTime;
+        float sharedStart;
 
         void Awake()
         {
@@ -102,6 +105,7 @@ namespace ElijahPrinting
         public void RestartTimer()
         {
             startTime = Time.time;
+            sharedStart = PlayTimer.Instance != null ? PlayTimer.Instance.Elapsed : 0f;
             HintsUsed = 0;
         }
 
@@ -127,7 +131,7 @@ namespace ElijahPrinting
             }
 
             float par = level != null ? level.parTimeSeconds : 0f;
-            LastResult = PrintScorer.Score(expected, actual, strength, faintBelow, Time.time - startTime, par, HintsUsed);
+            LastResult = PrintScorer.Score(expected, actual, strength, faintBelow, LevelSeconds(), par, HintsUsed);
             Fill(LastResult);
             root.SetActive(true);
             Play(LastResult.stars == 3 && perfectClip != null ? perfectClip : resultClip);
@@ -135,6 +139,16 @@ namespace ElijahPrinting
         }
 
         public void Hide() => root.SetActive(false);
+
+        // Seconds spent on this level. With the shared stopwatch, counts from the first time
+        // a type piece was picked up; it never stops or resets the stopwatch itself.
+        float LevelSeconds()
+        {
+            var timer = PlayTimer.Instance;
+            if (useSharedStopwatch && timer != null && (timer.IsRunning || timer.IsFinished))
+                return Mathf.Max(0f, timer.Elapsed - sharedStart);
+            return Time.time - startTime;
+        }
 
         void Play(AudioClip clip)
         {
