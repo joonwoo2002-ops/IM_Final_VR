@@ -14,12 +14,12 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  m_FogMode: 3
+  m_Fog: 1
+  m_FogColor: {r: 0.78061587, g: 0.8660639, b: 0.9245283, a: 1}
+  m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 0
-  m_LinearFogEnd: 300
+  m_LinearFogStart: 45
+  m_LinearFogEnd: 220
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 5e776a705432d5f41ac23bfaaa82a898, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -148,7 +148,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -325,7 +325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -105
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -422,29 +422,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 239316622025209137, guid: 338555ee178400e4d90a4ad537327431, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 395445548555977291, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_Name
       value: Suhyeon_Gallery
       objectReference: {fileID: 0}
-    - target: {fileID: 581722231685431233, guid: 338555ee178400e4d90a4ad537327431, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1320693532572396110, guid: 338555ee178400e4d90a4ad537327431, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1545648585504188119, guid: 338555ee178400e4d90a4ad537327431, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.7
-      objectReference: {fileID: 0}
     - target: {fileID: 8377316084722702608, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: -8.77
       objectReference: {fileID: 0}
     - target: {fileID: 8377316084722702608, guid: 338555ee178400e4d90a4ad537327431, type: 3}
       propertyPath: m_LocalPosition.y
@@ -482,10 +466,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8742332496414892816, guid: 338555ee178400e4d90a4ad537327431, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.57
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -513,7 +493,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8888342525967936428, guid: c4b42f9c39cd06b4cb78b16d9a8729a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -3.1
       objectReference: {fileID: 0}
     - target: {fileID: 8888342525967936428, guid: c4b42f9c39cd06b4cb78b16d9a8729a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -578,7 +558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7135996797269273317, guid: 111c3d1d3c570344781b0f1f80a03cf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -3.1
       objectReference: {fileID: 0}
     - target: {fileID: 7135996797269273317, guid: 111c3d1d3c570344781b0f1f80a03cf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -615,6 +595,10 @@ PrefabInstance:
     - target: {fileID: 7409342923186707873, guid: 111c3d1d3c570344781b0f1f80a03cf3, type: 3}
       propertyPath: m_Name
       value: Junwoo_Typesetting
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409342923186707873, guid: 111c3d1d3c570344781b0f1f80a03cf3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8782059323887637238, guid: 111c3d1d3c570344781b0f1f80a03cf3, type: 3}
       propertyPath: m_LocalPosition.x

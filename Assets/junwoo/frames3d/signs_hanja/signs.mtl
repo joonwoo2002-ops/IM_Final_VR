@@ -1,0 +1,20 @@
+newmtl Sign_2
+Kd 1 1 1
+Ks 0 0 0
+map_Kd Sign_2.png
+
+newmtl Sign_4
+Kd 1 1 1
+Ks 0 0 0
+map_Kd Sign_4.png
+
+newmtl Sign_8
+Kd 1 1 1
+Ks 0 0 0
+map_Kd Sign_8.png
+
+newmtl sign_wood
+Kd 1 1 1
+Ks 0 0 0
+map_Kd sign_wood.png
+

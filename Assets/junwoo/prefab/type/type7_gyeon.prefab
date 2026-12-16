@@ -320,7 +320,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3109897719644727349}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.924, y: 0.469, z: 1.167}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
@@ -355,7 +355,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -500,8 +500,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ab381c79ff9b9348af0a8b00430c3fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypePiece
-  character: " \u898B"
+  character: "\u898B"
   returnHomeWhenDropped: 1
+  returnDuration: 0.35
+  arcHeight: 0.08
 --- !u!1 &5464508928383153645
 GameObject:
   m_ObjectHideFlags: 0

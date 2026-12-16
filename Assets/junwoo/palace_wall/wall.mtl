@@ -1,0 +1,15 @@
+newmtl wall_base
+Kd 1 1 1
+Ks 0 0 0
+map_Kd wall_base.png
+
+newmtl wall_block
+Kd 1 1 1
+Ks 0 0 0
+map_Kd wall_block.png
+
+newmtl wall_roof
+Kd 1 1 1
+Ks 0 0 0
+map_Kd wall_roof.png
+
