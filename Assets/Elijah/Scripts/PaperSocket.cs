@@ -53,14 +53,22 @@ namespace ElijahPrinting
         public override bool CanSelect(IXRSelectInteractable interactable)
         {
             if (!base.CanSelect(interactable) || !IsPaper(interactable.transform, out var paper)) return false;
-            // A sheet already in the socket stays; a new one must be the right size
-            return IsSelecting(interactable) || station == null || station.Fits(paper);
+            // A sheet already in the socket stays; a new one must be the right size and must have
+            // been brought here by the player (not just lying close by)
+            if (IsSelecting(interactable)) return true;
+            return paper.PickedUp && (station == null || station.Fits(paper));
         }
 
         protected override void OnHoverEntering(HoverEnterEventArgs args)
         {
-            if (!hasSelection) FitAboveType(); // before the preview and the snap
+            if (!hasSelection) FitAboveType(); // so the preview shows above the type
             base.OnHoverEntering(args);
+        }
+
+        protected override void OnSelectEntering(SelectEnterEventArgs args)
+        {
+            FitAboveType(); // measure again right as the sheet snaps, however it got here
+            base.OnSelectEntering(args);
         }
 
         // Moves the snap point to just above the highest piece in the frame
@@ -78,7 +86,9 @@ namespace ElijahPrinting
                 foreach (var r in slot.interactablesSelected[0].transform.GetComponentsInChildren<Renderer>())
                     top = Mathf.Max(top, HeightAbove(r, origin, up));
             }
-            paperPoint.position = origin + up * (top > 0f ? top + clearance : 0f);
+            float lift = top > 0f ? top + clearance : 0f;
+            paperPoint.position = origin + up * lift;
+            Debug.Log(name + ": paper rests " + lift.ToString("0.000") + " m above the frame, over the type");
         }
 
         // How far a renderer reaches above a point, measured along "up"

@@ -57,15 +57,24 @@ namespace ElijahPrinting
         HomePose home;
         TextMeshPro seal;
 
+        // True once a hand (not a socket) has picked this sheet up since it was last put home.
+        // The frame only takes a sheet the player has handled, so one lying near it can't snap on by itself.
+        public bool PickedUp { get; private set; }
+
         void Awake()
         {
             home = new HomePose(transform);
+            GetComponent<XRGrabInteractable>().selectEntered.AddListener(args =>
+            {
+                if (!(args.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor)) PickedUp = true;
+            });
         }
 
         // For Retry: puts the paper back where it started
         public void ReturnHome()
         {
             if (home != null) home.Restore();
+            PickedUp = false;
         }
 
         // Builds one hidden character per slot. Positions are in this object's local space.

@@ -182,13 +182,36 @@ namespace ElijahPrinting.EditorTools
             FitToFrame(socketGo, ws.frame, fwd, out float paperW, out float paperD);
 
             // ---- paper, sized to cover the type ----
-            bool turn = paperW > rightOuter - rightInner && paperD <= rightOuter - rightInner;
-            var paper = MakePaper(t, kit, new Vector3(rightX, 0f, Mathf.Clamp(0.03f, dzMin + paperD * 0.5f + 0.02f, dzMax - paperD * 0.5f)),
-                                  turn, paperW, paperD, slots);
+            // Beside the frame on the right if it fits (turned if that helps), as far back as the desk
+            // allows so the pad has room in front; otherwise flat on the desk behind the frame.
+            float roomX = rightOuter - rightInner, roomZ = (dzMax - 0.03f) - (dzMin + 0.15f); // leaves room for the pad in front
+            bool fitsFlat = paperW <= roomX + 0.01f && paperD <= roomZ;
+            bool fitsTurned = paperD <= roomX + 0.01f && paperW <= roomZ;
+            bool turn = !fitsFlat && fitsTurned;
+            Vector3 paperPos;
+            string paperWhere;
+            if (fitsFlat || fitsTurned)
+            {
+                float len = turn ? paperW : paperD;
+                paperPos = new Vector3(rightX, 0f, dzMax - 0.03f - len * 0.5f);
+                paperWhere = "right of the frame";
+            }
+            else
+            {
+                float back = fzMax + 0.02f + paperD * 0.5f;
+                float overhang = back + paperD * 0.5f - dzMax;
+                paperPos = new Vector3(0f, 0f, back);
+                paperWhere = "behind the frame";
+                if (overhang > 0.06f)
+                    Debug.LogWarning(go.name + ": the paper sticks out " + overhang.ToString("0.00") + " m past the back of the desk; move it if that looks wrong");
+            }
+            var paper = MakePaper(t, kit, paperPos, turn, paperW, paperD, slots);
 
-            // ---- rubbing pad, in front of the paper ----
-            float paperNear = paper.transform.localPosition.z - (turn ? paperW : paperD) * 0.5f;
-            var pad = MakePad(t, kit, new Vector3(rightX, 0f, Mathf.Min(nearZ, paperNear - 0.07f)));
+            // ---- rubbing pad, at the front on the right, clear of the paper ----
+            float padZ = nearZ;
+            if (paperWhere == "right of the frame")
+                padZ = Mathf.Min(nearZ, paperPos.z - (turn ? paperW : paperD) * 0.5f - 0.07f);
+            var pad = MakePad(t, kit, new Vector3(rightX, 0f, Mathf.Max(dzMin + 0.07f, padZ)));
 
             var box = socketGo.gameObject.AddComponent<BoxCollider>();
             box.isTrigger = true;
@@ -264,7 +287,7 @@ namespace ElijahPrinting.EditorTools
 
             report.Append("  " + go.name + " at " + ws.root.name + ": desk " + (dxMax - dxMin).ToString("0.00") + " x "
                           + (dzMax - dzMin).ToString("0.00") + " m, paper " + paperW.ToString("0.00") + " x " + paperD.ToString("0.00")
-                          + " m, level " + (result.level != null ? result.level.levelName : "(none)") + "\n");
+                          + " m (" + paperWhere + "), level " + (result.level != null ? result.level.levelName : "(none)") + "\n");
             return station;
         }
 
@@ -510,8 +533,9 @@ namespace ElijahPrinting.EditorTools
                     step = Mathf.Min(step, Vector3.Distance(slots[i].transform.position, slots[j].transform.position));
             }
             if (step == float.MaxValue) step = 0.08f;
-            w = (xMax - xMin) + step + 0.04f;
-            d = (zMax - zMin) + step + 0.04f;
+            // Each printed character is at most 85% of a slot wide, so 90% plus a thin border covers them
+            w = (xMax - xMin) + step * 0.9f + 0.03f;
+            d = (zMax - zMin) + step * 0.9f + 0.03f;
 
             // Just above the frame's rim (ignoring tall parts like a stand), and above the type
             float rim = LocalBounds(ft, space).max.y;
