@@ -91,7 +91,7 @@ namespace ElijahPrinting
             load = Mathf.Clamp01(load + bowl.refillAmount);
             UpdateLook();
             Buzz(hapticAmplitude * 0.5f);
-            if (bowl.dipClip != null) AudioSource.PlayClipAtPoint(bowl.dipClip, bowl.transform.position, bowl.volume);
+            bowl.Dipped();
         }
 
         public void TryDab(TypePiece piece)

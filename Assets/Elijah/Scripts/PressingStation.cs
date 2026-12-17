@@ -37,6 +37,8 @@ namespace ElijahPrinting
 
         [Header("Reveal")]
         public float revealTime = 1.5f;
+        [Tooltip("After the reveal, put the rubbing pad back on the desk instead of hiding it")]
+        public bool returnPadAfterReveal = false;
 
         [Header("Sound (all optional)")]
         [Tooltip("When the paper snaps onto the frame")]
@@ -191,7 +193,15 @@ namespace ElijahPrinting
 
             IsRevealed = true;
             IsActive = false;
-            if (pad != null) pad.gameObject.SetActive(false);
+            if (pad != null)
+            {
+                pad.gameObject.SetActive(false); // lets go of it if it is still in a hand
+                if (returnPadAfterReveal)
+                {
+                    pad.ReturnHome();
+                    pad.gameObject.SetActive(true);
+                }
+            }
             if (ActivePaper != null) PlayAt(revealClip, ActivePaper.transform.position);
 
             var strengths = new float[slots.Length];
@@ -323,11 +333,21 @@ namespace ElijahPrinting
             SetVisible(false); // hide first, so a held paper or pad is let go
             foreach (var p in AllPapers())
             {
+                // Switching it off and on lets go of it, even from the frame's paper socket
+                bool wasOn = p.gameObject.activeSelf;
+                p.gameObject.SetActive(false);
                 p.Clear();
                 p.ReturnHome();
+                p.gameObject.SetActive(wasOn);
             }
             ActivePaper = null;
-            if (pad != null) pad.ReturnHome();
+            if (pad != null)
+            {
+                // A pad that is not in Show After Inking always stays on the desk
+                pad.gameObject.SetActive(false);
+                pad.ReturnHome();
+                pad.gameObject.SetActive(!InShowList(pad.gameObject));
+            }
         }
 
         // Distance between the two closest slots
@@ -339,6 +359,14 @@ namespace ElijahPrinting
                     if (slots[i] != null && slots[j] != null)
                         min = Mathf.Min(min, Vector3.Distance(slots[i].position, slots[j].position));
             return min < float.MaxValue ? min : 0.08f;
+        }
+
+        bool InShowList(GameObject go)
+        {
+            if (showAfterInking == null) return false;
+            foreach (var g in showAfterInking)
+                if (g == go) return true;
+            return false;
         }
 
         void SetVisible(bool visible)

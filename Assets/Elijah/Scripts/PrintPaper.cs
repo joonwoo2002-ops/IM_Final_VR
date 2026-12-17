@@ -44,8 +44,18 @@ namespace ElijahPrinting
         [Tooltip("Rotation of each printed character. (90, 0, 0) lies flat and faces up")]
         public Vector3 glyphRotation = new Vector3(90f, 0f, 0f);
 
+        [Header("Seal")]
+        [Tooltip("Stamp a small red seal in a corner of the paper when the print appears")]
+        public bool sealOnReveal = true;
+        [Tooltip("Characters on the seal, top to bottom")]
+        public string sealText = "直指";
+        public Color sealColor = new Color(0.70f, 0.12f, 0.09f);
+        [Tooltip("Size of one seal character, in meters")]
+        public float sealSize = 0.014f;
+
         readonly List<TextMeshPro> glyphs = new List<TextMeshPro>();
         HomePose home;
+        TextMeshPro seal;
 
         void Awake()
         {
@@ -122,7 +132,53 @@ namespace ElijahPrinting
                 yield return null;
             }
             SetStrengths(strengths, 1f);
+            if (sealOnReveal) StampSeal();
             done?.Invoke();
+        }
+
+        // A small red seal in the lower right corner of the sheet
+        void StampSeal()
+        {
+            if (seal != null) Destroy(seal.gameObject);
+            if (string.IsNullOrEmpty(sealText) || !SheetExtents(out Vector2 half)) return;
+
+            var go = new GameObject("Seal");
+            go.transform.SetParent(transform, false);
+            seal = go.AddComponent<TextMeshPro>();
+            if (font != null) seal.font = font;
+
+            // Red characters on the paper, read top to bottom (a "red text" seal)
+            seal.text = string.Join("\n", sealText.ToCharArray());
+            seal.color = sealColor;
+            seal.fontStyle = FontStyles.Bold;
+            seal.alignment = TextAlignmentOptions.Center;
+            seal.enableAutoSizing = false;
+            seal.fontSize = sealSize * 10f; // TMP size 10 is about 1 m tall
+            seal.lineSpacing = -20f;
+            seal.rectTransform.sizeDelta = new Vector2(sealSize * 2f, sealSize * sealText.Length * 1.3f);
+            go.transform.localRotation = Quaternion.Euler(glyphRotation);
+
+            float margin = sealSize * 1.2f;
+            float hx = Mathf.Max(0f, half.x - margin), hz = Mathf.Max(0f, half.y - margin * sealText.Length * 0.8f);
+            go.transform.localPosition = new Vector3(hx, surfaceHeight + 0.0005f, -hz);
+        }
+
+        // Half the width (x) and depth (z) of the visible sheet, in this object's local space
+        bool SheetExtents(out Vector2 half)
+        {
+            half = Vector2.zero;
+            foreach (var r in GetComponentsInChildren<MeshRenderer>())
+            {
+                if (r.GetComponent<TMP_Text>() != null) continue;
+                var mf = r.GetComponent<MeshFilter>();
+                if (mf == null || mf.sharedMesh == null) continue;
+                Bounds b = mf.sharedMesh.bounds;
+                Vector3 size = Vector3.Scale(b.size, r.transform.lossyScale);
+                Vector3 local = transform.InverseTransformVector(r.transform.rotation * size);
+                half = new Vector2(Mathf.Abs(local.x), Mathf.Abs(local.z)) * 0.5f;
+                return half.x > 0f && half.y > 0f;
+            }
+            return false;
         }
 
         public void Clear()
@@ -132,6 +188,8 @@ namespace ElijahPrinting
                 if (g != null) Destroy(g.gameObject);
             }
             glyphs.Clear();
+            if (seal != null) Destroy(seal.gameObject);
+            seal = null;
         }
 
         void SetStrengths(float[] strengths, float fade)

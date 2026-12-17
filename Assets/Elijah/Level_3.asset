@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b253fa74a4e64e588b04f2b56a1de3c2, type: 3}
   m_Name: Level_3
   m_EditorClassIdentifier: Assembly-CSharp::ElijahPrinting.LevelInfo
-  levelName: Lv.3
+  levelName: Lv.2
   reading: jik-ji-in-sim gyeon-seong-seong-bul
   meaning: see your true nature and become a Buddha
   knowledgeCard: Only Volume 2 of Jikji survives. It is kept at the National Library

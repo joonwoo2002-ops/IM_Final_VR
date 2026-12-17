@@ -33,9 +33,13 @@ namespace ElijahPrinting
         [Tooltip("Time the level with the shared stopwatch (PlayTimer in Junwoo_Typesetting), which starts when a type piece is first picked up. Off, or no stopwatch in the scene = time from when the level starts")]
         public bool useSharedStopwatch = true;
 
-        [Header("Size")]
+        [Header("Size and look")]
         [Tooltip("Panel width in meters")]
         public float width = 0.63f;
+        [Tooltip("Button color")]
+        public Color buttonColor = new Color(0.25f, 0.35f, 0.60f);
+        [Tooltip("Text on the middle button")]
+        public string nextButtonLabel = "Next level";
 
         [Header("Sound (all optional)")]
         [Tooltip("When the panel appears")]
@@ -65,7 +69,6 @@ namespace ElijahPrinting
         static readonly Color Grey = new Color(0.50f, 0.50f, 0.50f);
         static readonly Color Gold = new Color(0.90f, 0.70f, 0.20f);
         static readonly Color StarOff = new Color(0.80f, 0.78f, 0.72f);
-        static readonly Color ButtonBlue = new Color(0.25f, 0.35f, 0.60f);
 
         GameObject root;
         TextMeshProUGUI title, subtitle, stats, knowledge;
@@ -76,6 +79,7 @@ namespace ElijahPrinting
         readonly List<TextMeshProUGUI> markTargets = new List<TextMeshProUGUI>();
         readonly Image[] stars = new Image[3];
         Button hangButton;
+        TextMeshProUGUI nextLabel;
         float startTime;
         float sharedStart;
 
@@ -139,6 +143,13 @@ namespace ElijahPrinting
         }
 
         public void Hide() => root.SetActive(false);
+
+        // Changes the middle button's text, e.g. "Next station" or "All done"
+        public void SetNextButton(string label)
+        {
+            nextButtonLabel = label;
+            if (nextLabel != null) nextLabel.text = label;
+        }
 
         // Seconds spent on this level. With the shared stopwatch, counts from the first time
         // a type piece was picked up; it never stops or resets the stopwatch itself.
@@ -298,7 +309,7 @@ namespace ElijahPrinting
             knowledge.textWrappingMode = TextWrappingModes.Normal;
 
             MakeButton("Retry", 330, 550, 160, 40, Retry);
-            MakeButton("Next level", 505, 550, 180, 40, NextLevel);
+            nextLabel = MakeButton(nextButtonLabel, 505, 550, 180, 40, NextLevel).GetComponentInChildren<TextMeshProUGUI>();
             hangButton = MakeButton("Hang print", 700, 550, 170, 40, HangPrint);
         }
 
@@ -332,7 +343,7 @@ namespace ElijahPrinting
         {
             var rt = Box(label + "Button", root.transform, x, y, w, h);
             var img = rt.gameObject.AddComponent<Image>();
-            img.color = ButtonBlue;
+            img.color = buttonColor;
             var button = rt.gameObject.AddComponent<Button>();
             button.targetGraphic = img;
             button.onClick.AddListener(onClick);

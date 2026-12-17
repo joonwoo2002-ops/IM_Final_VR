@@ -19,8 +19,11 @@ namespace ElijahPrinting
         [Tooltip("Ink each piece needs before inking counts as done. The design only asks for more than 0; too little ink is marked on the result panel")]
         [Range(0.01f, 1f)] public float minInkPerPiece = 0.01f;
 
-        [Tooltip("Objects shown only during inking, e.g. the ink ball, the bowl, a hint panel")]
+        [Tooltip("Objects shown only during inking, e.g. the ink ball, the bowl, a hint panel. Leave empty to keep them on the desk all the time")]
         public GameObject[] showWhileInking;
+
+        [Tooltip("(Optional) The ink brush, so Retry empties it and puts it back even when it is not in the list above")]
+        public InkBall inkBall;
 
         public UnityEvent onInkingStarted;
         public UnityEvent onAllInked;
@@ -122,9 +125,10 @@ namespace ElijahPrinting
                 foreach (var go in showWhileInking)
                 {
                     var ball = go != null ? go.GetComponent<InkBall>() : null;
-                    if (ball != null) ball.ResetBall();
+                    if (ball != null && ball != inkBall) ball.ResetBall();
                 }
             }
+            if (inkBall != null) inkBall.ResetBall();
         }
 
         public bool AcceptsInk(TypePiece piece)
