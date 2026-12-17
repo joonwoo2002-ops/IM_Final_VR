@@ -228,10 +228,10 @@ namespace ElijahPrinting.EditorTools
             result.buttonClip = Clip("button");
             msg.result = result;
 
-            // ---- drying rack, beside the desk on the left ----
+            // ---- drying rack, beside the desk where it doesn't hit a wall or furniture ----
             var rackGo = Child(t, "DryingRack");
             float ropeY = floor + PostHeight - 0.10f;
-            rackGo.localPosition = new Vector3(dxMin - 0.25f - RopeLength * 0.5f, ropeY, Mathf.Clamp(0.05f, dzMin, dzMax));
+            PlaceRack(rackGo, t, parent, floor, ropeY, dxMin, dxMax, dzMin, dzMax);
             var rack = rackGo.gameObject.AddComponent<DryingLine>();
             rack.pressing = pressing;
             rack.result = result;
@@ -266,6 +266,46 @@ namespace ElijahPrinting.EditorTools
                           + (dzMax - dzMin).ToString("0.00") + " m, paper " + paperW.ToString("0.00") + " x " + paperD.ToString("0.00")
                           + " m, level " + (result.level != null ? result.level.levelName : "(none)") + "\n");
             return station;
+        }
+
+        // Tries spots beside the desk (left first, rope along or across), and takes the first one
+        // whose posts and rope touch no solid collider (walls, other furniture). If every spot is
+        // blocked it keeps the one that touches least and warns.
+        static void PlaceRack(Transform rack, Transform desk, Transform ignoreUnder, float floor, float ropeY,
+                              float dxMin, float dxMax, float dzMin, float dzMax)
+        {
+            float half = RopeLength * 0.5f + 0.05f;
+            float midZ = (dzMin + dzMax) * 0.5f;
+            var spots = new List<(Vector3 pos, float yaw, string where)>();
+            foreach (float gap in new[] { 0.25f, 0.12f })
+            {
+                spots.Add((new Vector3(dxMin - gap - RopeLength * 0.5f, ropeY, 0.05f), 0f, "left of the desk"));
+                spots.Add((new Vector3(dxMin - gap, ropeY, midZ), -90f, "left of the desk, turned")); // prints face the desk
+                spots.Add((new Vector3(dxMax + gap + RopeLength * 0.5f, ropeY, 0.05f), 0f, "right of the desk"));
+                spots.Add((new Vector3(dxMax + gap, ropeY, midZ), 90f, "right of the desk, turned"));   // prints face the desk
+            }
+            spots.Add((new Vector3(0f, ropeY, dzMax + 0.3f), 0f, "behind the desk"));
+
+            int bestHits = int.MaxValue;
+            (Vector3 pos, float yaw, string where) best = spots[0];
+            foreach (var s in spots)
+            {
+                Quaternion rot = desk.rotation * Quaternion.Euler(0f, s.yaw, 0f);
+                Vector3 c = desk.TransformPoint(new Vector3(s.pos.x, floor + PostHeight * 0.5f + 0.04f, s.pos.z));
+                var halfSize = new Vector3(half, PostHeight * 0.5f - 0.02f, 0.06f);
+                int hits = 0;
+                foreach (var col in Physics.OverlapBox(c, halfSize, rot, ~0, QueryTriggerInteraction.Ignore))
+                    if (!col.transform.IsChildOf(ignoreUnder)) hits++;
+                if (hits < bestHits) { bestHits = hits; best = s; }
+                if (hits == 0) break;
+            }
+
+            rack.localPosition = best.pos;
+            rack.localRotation = Quaternion.Euler(0f, best.yaw, 0f);
+            if (bestHits > 0)
+                Debug.LogWarning(desk.name + ": no clear spot for the drying rack; it is " + best.where + " and touches " + bestHits
+                                 + " object(s). Move the DryingRack object by hand if it goes through a wall.", rack);
+            else Debug.Log(desk.name + ": drying rack " + best.where, rack);
         }
 
         // ---------- the tools ----------
